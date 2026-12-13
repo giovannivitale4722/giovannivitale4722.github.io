@@ -37,7 +37,7 @@
             --red: #b8322c;
             --pine: #2f6b4f;
             --gold: #d4a23a;
-            --snow: rgba(150, 165, 160, .55);
+            --snow: rgb(150, 172, 190);
             --link-line: rgba(27, 42, 35, .28);
             --link-fill: rgba(212, 162, 58, .22);
             --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -55,7 +55,7 @@
             --red: #e0574f;
             --pine: #5fb98c;
             --gold: #f0c35a;
-            --snow: rgba(255, 255, 255, .8);
+            --snow: rgb(255, 255, 255);
             --link-line: rgba(238, 240, 234, .3);
             --link-fill: rgba(240, 195, 90, .16);
             color-scheme: dark;
@@ -301,13 +301,14 @@
             dpr = Math.min(2, window.devicePixelRatio || 1);
             W = innerWidth; H = innerHeight;
             cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            var n = Math.round(Math.min(160, W * H / 9000));
+            var n = Math.round(Math.min(240, W * H / 5500));
             while (flakes.length < n) flakes.push(flake(true));
             flakes.length = n;
         }
         function flake(anywhere) {
             var z = Math.random();
-            return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: .6 + z * 2, v: .25 + z * .7, a: Math.random() * 6.28, s: .004 + Math.random() * .01, o: .35 + z * .65 };
+            // z is depth: near flakes are bigger, faster and more opaque.
+            return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: 1 + z * z * 3, v: .35 + z * 1.1, a: Math.random() * 6.28, s: .004 + Math.random() * .012, o: .45 + z * .5 };
         }
         var color = '';
         function frame() {
@@ -317,7 +318,8 @@
             ctx.fillStyle = color;
             for (var i = 0; i < flakes.length; i++) {
                 var f = flakes[i];
-                f.a += f.s; f.y += f.v; f.x += Math.sin(f.a) * .35;
+                f.a += f.s; f.y += f.v; f.x += Math.sin(f.a) * .5 + .15;
+                if (f.x > W + 6) f.x = -6;
                 if (f.y > H + 6) { flakes[i] = flake(false); continue; }
                 ctx.globalAlpha = f.o;
                 ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
@@ -326,6 +328,7 @@
             requestAnimationFrame(frame);
         }
         resize(); addEventListener('resize', resize);
+        if (snowing) requestAnimationFrame(frame);
 
         // The tree's star is the light switch.
         var tree = document.getElementById('tree');
