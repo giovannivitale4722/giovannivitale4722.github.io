@@ -4,888 +4,341 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BQX05JW23Q"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BQX05JW23Q');
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-BQX05JW23Q');
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giovanni Vitale</title>
-    <meta name="description" content="Giovanni Vitale — software engineer who loves puzzles.">
-    <meta name="theme-color" content="#f5f2eb">
+    <title>Giovanni Vitale · Happy Holidays</title>
+    <meta name="description" content="Giovanni Vitale — software engineer, CS & math at Stony Brook.">
+    <meta name="theme-color" content="#f7f4ee">
+    <script>
+        // Set the theme before paint so there's no flash.
+        (function () {
+            var t = localStorage.getItem('xmas-theme');
+            if (!t) t = new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --paper: #f5f2eb;
-            --ink: #22201c;
-            --soft: #5f5a51;
-            --muted: #9a9387;
-            --line: #e3ddd1;
-            --px-off: #e9e3d8;
-
-            --jade: #2f9e74;
-            --jade-soft: #bfe5d1;
-            --violet: #8a63d8;
-            --violet-soft: #ddd0f7;
-            --sbu: #990000;
-            --ibm: #0f62fe;
-            --amber: #f08a3c;
-            --sun: #f2c14e;
-
-            --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+            --bg: #f7f4ee;
+            --bg-2: #e9efe9;
+            --text: #1b2a23;
+            --soft: #4a5550;
+            --muted: #8c948f;
+            --line: #e6e1d6;
+            --dot: #c2b9a8;
+            --red: #b8322c;
+            --pine: #2f6b4f;
+            --gold: #d4a23a;
+            --snow: rgba(150, 165, 160, .55);
+            --link-line: rgba(27, 42, 35, .28);
+            --link-fill: rgba(212, 162, 58, .22);
             --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
             --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
             color-scheme: light;
         }
+        [data-theme="dark"] {
+            --bg: #0c1512;
+            --bg-2: #15241e;
+            --text: #eef0ea;
+            --soft: #b4bcb5;
+            --muted: #6e7a73;
+            --line: #1f2d27;
+            --dot: #4b5a53;
+            --red: #e0574f;
+            --pine: #5fb98c;
+            --gold: #f0c35a;
+            --snow: rgba(255, 255, 255, .8);
+            --link-line: rgba(238, 240, 234, .3);
+            --link-fill: rgba(240, 195, 90, .16);
+            color-scheme: dark;
+        }
 
         * { box-sizing: border-box; }
-        html { background: var(--paper); scroll-padding-top: 40px; scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
         body {
-            margin: 0;
-            background: var(--paper);
-            color: var(--soft);
-            font-family: var(--sans);
-            font-size: 17px;
-            line-height: 1.6;
+            margin: 0; min-height: 100vh;
+            font: 15px/1.75 var(--sans); color: var(--soft);
+            background:
+                radial-gradient(1200px 700px at 100% 0%, var(--bg-2), transparent 70%),
+                radial-gradient(900px 600px at 0% 100%, var(--bg-2), transparent 70%),
+                var(--bg);
+            background-attachment: fixed;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            transition: background-color .4s, color .4s;
         }
+        ::selection { background: var(--text); color: var(--bg); }
 
-        a { color: inherit; text-decoration: none; }
-        h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
-        ::selection { background: var(--sun); color: var(--ink); }
-        .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.02em; }
-
-        /* ---------- Header ---------- */
-        .top {
-            position: relative;
-            z-index: 3;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 28px 40px;
+        /* The tree is the light switch: a lit star means light mode, a dark star means dark mode. */
+        .tree {
+            position: fixed; top: 22px; right: 30px; z-index: 5; width: 44px; height: 54px; padding: 0;
+            border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
         }
-
-        .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 500; }
-
-        /* A 2x2 pixel mark echoing the grid. */
-        .brand-mark { display: grid; grid-template-columns: repeat(2, 7px); gap: 2px; }
-        .brand-mark i { width: 7px; height: 7px; border-radius: 2px; }
-        .brand-mark i:nth-child(1) { background: var(--jade); }
-        .brand-mark i:nth-child(2) { background: var(--amber); }
-        .brand-mark i:nth-child(3) { background: var(--violet); }
-        .brand-mark i:nth-child(4) { background: var(--ink); }
-
-        .nav { display: flex; gap: 28px; color: var(--muted); }
-        .nav a { transition: color 0.15s; }
-        .nav a:hover { color: var(--ink); }
-
-        .icons { display: flex; justify-content: flex-end; gap: 6px; }
-        .icon {
-            display: grid;
-            place-items: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            color: var(--soft);
-            transition: background 0.15s, color 0.15s;
+        .tree svg { width: 100%; height: 100%; overflow: visible; }
+        .tree .t { fill: var(--pine); transition: fill .4s; }
+        .tree .t:nth-of-type(2) { opacity: .85; } .tree .t:nth-of-type(3) { opacity: .7; }
+        .tree .star {
+            fill: var(--gold); transform-origin: 20px 6px;
+            filter: drop-shadow(0 0 5px var(--gold)) drop-shadow(0 0 12px rgba(240, 195, 90, .55));
+            transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), fill .35s, filter .35s;
         }
-        .icon:hover { background: #ebe5da; color: var(--ink); }
-        .icon svg { width: 18px; height: 18px; }
+        .tree .halo { fill: var(--gold); opacity: .22; transform-origin: 20px 6px; transition: opacity .35s, transform .5s; animation: halo 3s ease-in-out infinite; }
+        .tree .bauble { animation: twinkle 2.4s ease-in-out infinite; transition: opacity .35s; }
+        [data-theme="dark"] .tree .star { fill: #3a4842; filter: none; }
+        [data-theme="dark"] .tree .halo { opacity: 0; animation: none; }
+        [data-theme="dark"] .tree .bauble { opacity: .35; animation: none; }
+        .tree:hover .star { transform: rotate(72deg) scale(1.15); }
+        .tree:active .star { transform: rotate(72deg) scale(.9); }
+        .tree:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
+        @keyframes halo { 50% { transform: scale(1.25); opacity: .1; } }
 
-        @keyframes blink { 50% { opacity: 0.2; } }
+        /* Snow sits behind everything and ignores the pointer. */
+        #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        main { position: relative; z-index: 1; }
 
-        /* ---------- Hero: intro + experience on the left, pixel stage on the right, one screen tall ---------- */
-        .hero {
-            --stage: min(calc(100svh - 330px), 38vw, 540px);
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) var(--stage);
-            grid-template-areas: "intro stage" "exp stage";
-            align-content: center;
-            column-gap: clamp(40px, 6vw, 96px);
-            max-width: 1320px;
-            min-height: calc(100svh - 90px);
-            margin: 0 auto;
-            padding: 8px 40px 56px;
+        /* String of lights between sections */
+        .lights { display: flex; justify-content: space-between; align-items: flex-start; height: 18px; margin: 0 0 -6px; padding: 0 2px; position: relative; }
+        .lights::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-top: 1px solid var(--line); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+        .lights i { width: 5px; height: 8px; border-radius: 50% 50% 45% 45%; margin-top: 3px; position: relative; animation: twinkle 2.4s ease-in-out infinite; }
+        .lights i:nth-child(3n+1) { background: var(--red); box-shadow: 0 0 6px var(--red); }
+        .lights i:nth-child(3n+2) { background: var(--gold); box-shadow: 0 0 6px var(--gold); animation-delay: -.8s; }
+        .lights i:nth-child(3n) { background: var(--pine); box-shadow: 0 0 6px var(--pine); animation-delay: -1.6s; }
+        @keyframes twinkle { 50% { opacity: .35; box-shadow: none; } }
+        @media (prefers-reduced-motion: reduce) { .lights i, .tree .halo, .tree .bauble { animation: none; } }
+
+
+        /* The header line sits a little above the middle of the tree (the tree spans 22px to 76px). */
+        main { max-width: 600px; margin: 0 auto; padding: 32px 24px 120px; }
+        /* Too narrow for the tree to sit beside the column: drop the text below it instead. */
+        @media (max-width: 720px) { main { padding-top: 96px; } }
+
+        header.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 52px; }
+        .meta { font: 11.5px/1.6 var(--mono); color: var(--muted); }
+        .icons { display: flex; gap: 12px; }
+        .icons a { color: var(--muted); display: grid; transition: color .2s, transform .2s; }
+        .icons a:hover { color: var(--text); transform: translateY(-1px); }
+        .icons svg { width: 14px; height: 14px; }
+        #clock { font-variant-numeric: tabular-nums; }
+
+        h1 { font-size: 17px; font-weight: 600; color: var(--text); margin: 0 0 18px; letter-spacing: -0.01em; }
+        h2 { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 18px; letter-spacing: -0.005em; }
+        p { margin: 0 0 18px; }
+        section { padding: 40px 0 34px; }
+        .intro { padding-bottom: 30px; }
+
+        /* Links: a quiet underline; hovering warms the word with a soft gold highlight. */
+        a.u {
+            color: var(--text); text-decoration: underline; text-decoration-color: var(--link-line);
+            text-decoration-thickness: 1px; text-underline-offset: 4px;
+            background: linear-gradient(var(--link-fill), var(--link-fill)) 0 100% / 100% 0 no-repeat;
+            padding: 0 2px; margin: 0 -2px; border-radius: 3px;
+            transition: background-size .3s cubic-bezier(.2, .8, .2, 1), text-decoration-color .2s;
         }
+        a.u:hover { background-size: 100% 100%; text-decoration-color: transparent; }
 
-        .intro { grid-area: intro; align-self: end; }
-        .exp { grid-area: exp; align-self: start; margin-top: clamp(22px, 4.5vh, 44px); }
-        .stage { grid-area: stage; align-self: center; width: var(--stage); }
-
-        .page {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 0 40px 140px;
+        /* Bullets: tiny ornaments, cycling red, gold and pine, each with a little cap. */
+        ul.orn { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+        ul.orn li { position: relative; padding-left: 24px; color: var(--soft); }
+        ul.orn li::before {
+            content: ""; position: absolute; left: 3px; top: .72em; width: 8px; height: 8px; border-radius: 50%;
+            background: var(--red); box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, .18), inset 1.5px 1.5px 0 rgba(255, 255, 255, .35);
+            transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
         }
+        ul.orn li::after { content: ""; position: absolute; left: 5.5px; top: calc(.72em - 3px); width: 3px; height: 3px; border-radius: 1px; background: var(--muted); }
+        ul.orn li:nth-child(3n+2)::before { background: var(--gold); }
+        ul.orn li:nth-child(3n)::before { background: var(--pine); }
+        ul.orn li:hover::before { transform: rotate(-14deg) translateY(-1px) scale(1.15); }
 
-        .scroll-cue {
-            position: absolute;
-            left: 50%;
-            bottom: 18px;
-            transform: translateX(-50%);
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
+        /* Work life: logo · role · company · year */
+        .rows { display: grid; }
+        .row {
+            display: grid; grid-template-columns: 22px 1.25fr 1fr 48px; gap: 14px; align-items: center;
+            padding: 8px 0; font-size: 14px; color: var(--muted);
         }
-        .scroll-cue:hover { color: var(--ink); }
-        .scroll-cue span { display: inline-block; animation: nudge 1.8s ease-in-out infinite; }
-        @keyframes nudge { 50% { transform: translateY(3px); } }
-        .hero-wrap { position: relative; }
+        .row .logo { width: 20px; height: 20px; border-radius: 4px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+        .row .logo.txt { display: grid; place-items: center; font: 600 10px var(--mono); color: #fff; }
+        .row .role { color: var(--soft); }
+        .row .co { color: var(--muted); }
+        .row time { font: 12px var(--mono); text-align: right; }
+        .row .soon { font: 500 10.5px var(--mono); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: 1px; }
 
-        h1 {
-            font-family: var(--serif);
-            font-weight: 560;
-            font-size: clamp(46px, min(6.2vw, 9.5svh), 88px);
-            line-height: 0.98;
-            letter-spacing: -0.035em;
-            color: var(--ink);
-            font-variation-settings: "opsz" 144;
-        }
+        .projects .row { grid-template-columns: 1.25fr 1.6fr 48px; }
+        .projects .row a { color: var(--soft); text-decoration: none; }
+        .projects .row a:hover { color: var(--text); }
+        .projects .row a span { display: inline-block; color: var(--muted); transition: transform .2s; margin-left: 2px; }
+        .projects .row a:hover span { transform: translate(2px, -2px); color: var(--text); }
 
-        .lede {
-            margin-top: clamp(12px, 2vh, 22px);
-            font-family: var(--serif);
-            font-weight: 380;
-            font-size: clamp(24px, min(2.6vw, 4.1svh), 38px);
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            color: var(--ink);
-            font-variation-settings: "opsz" 72;
-        }
+        footer { padding-top: 28px; font: 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        footer a { color: var(--muted); text-decoration: none; } footer a:hover { color: var(--text); }
 
-        .prev {
-            margin-top: clamp(14px, 2.6vh, 26px);
-            max-width: 34em;
-            font-size: 16.5px;
-            line-height: 1.65;
-            color: var(--soft);
-        }
 
-        /* ---------- Words that draw on the grid ---------- */
-        [data-draw] { cursor: default; }
-        .w { position: relative; display: inline-block; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-        .w:hover, .w.is-on { transform: translateY(-2px); }
+        /* Content fades up once, line by line. */
+        .fade { opacity: 0; transform: translateY(6px); animation: up .7s cubic-bezier(.2, .8, .2, 1) forwards; }
+        @keyframes up { to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; transform: none; } }
 
-        .w-puzzles {
-            font-style: italic;
-            font-weight: 420;
-            color: var(--violet);
-            text-decoration: underline wavy var(--violet-soft) 2px;
-            text-underline-offset: 8px;
-            text-decoration-skip-ink: none;
-        }
-        .w-puzzles:hover, .w-puzzles.is-on { text-decoration-color: var(--violet); }
-
-        .w-sbu { color: var(--sbu); font-weight: 520; padding-left: 0.42em; }
-        .w-sbu::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 50%;
-            width: 0.24em;
-            height: 0.24em;
-            margin-top: -0.06em;
-            border-radius: 2px;
-            background: var(--sbu);
-            transition: transform 0.3s;
-        }
-        .w-sbu:hover::before, .w-sbu.is-on::before { transform: rotate(45deg) scale(1.2); }
-
-        .w-ibm {
-            font-family: var(--mono);
-            font-size: 0.82em;
-            font-weight: 500;
-            letter-spacing: 0.06em;
-            color: var(--ibm);
-            padding: 0 0.2em;
-            /* The eight-bar stripe, as a highlighter. */
-            background: repeating-linear-gradient(to bottom, rgba(15, 98, 254, 0.13) 0 0.11em, transparent 0.11em 0.22em);
-            border-radius: 4px;
-        }
-        .w-ibm:hover, .w-ibm.is-on { background: repeating-linear-gradient(to bottom, rgba(15, 98, 254, 0.24) 0 0.11em, transparent 0.11em 0.22em); }
-
-        .w-amazon { color: var(--ink); font-weight: 600; }
-        /* A little smile underneath, drawn on hover. */
-        .w-amazon::after {
-            content: "";
-            position: absolute;
-            left: 4%;
-            right: 2%;
-            bottom: -0.32em;
-            height: 0.45em;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M3 5 Q48 26 90 7 M80 4 L92 6 L90 16' fill='none' stroke='%23ff9900' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-            clip-path: inset(0 100% 0 0);
-            transition: clip-path 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .w-amazon:hover::after, .w-amazon.is-on::after { clip-path: inset(0 0 0 0); }
-
-        .w-stripe {
-            font-family: var(--sans);
-            font-weight: 600;
-            font-size: 0.86em;
-            letter-spacing: -0.03em;
-            background: linear-gradient(100deg, #635bff 10%, #a960ee 55%, #ff6a8e 100%) 0 0 / 200% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-position 0.6s ease;
-        }
-        .w-stripe:hover, .w-stripe.is-on { background-position: 100% 0; }
-
-        .w-acadia {
-            color: #1f5aa6;
-            font-weight: 500;
-            background: linear-gradient(to top, #ffe08a 0 40%, transparent 40%);
-            padding: 0 0.12em;
-            transition: transform 0.25s, background-size 0.25s;
-        }
-
-        /* ---------- Sections ---------- */
-        section { margin-top: 96px; }
-        .page > section:first-child { margin-top: 40px; }
-
-        .sec-head {
-            display: flex;
-            align-items: baseline;
-            gap: 14px;
-            padding-bottom: 14px;
-            margin-bottom: 8px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .exp .sec-head { padding-bottom: 8px; margin-bottom: 4px; }
-        .exp .sec-head h2 { font-size: 22px; }
-
-        .sec-head h2 {
-            font-family: var(--serif);
-            font-style: italic;
-            font-weight: 400;
-            font-size: 30px;
-            letter-spacing: -0.02em;
-            color: var(--ink);
-        }
-
-        .sec-head .mono { color: var(--muted); }
-        .sec-head .hint { margin-left: auto; }
-
-        /* ---------- Experience ---------- */
-        .xp {
-            display: grid;
-            grid-template-columns: 52px minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 16px;
-            padding: clamp(5px, 0.85vh, 9px) 12px;
-            margin: 0 -12px;
-            border-radius: 10px;
-            font-size: 15.5px;
-            transition: background 0.2s;
-        }
-
-        .xp + .xp { border-top: 1px dashed var(--line); }
-        .xp:hover, .xp.is-on { background: color-mix(in srgb, var(--c) 8%, transparent); border-top-color: transparent; }
-        .xp:hover + .xp, .xp.is-on + .xp { border-top-color: transparent; }
-
-        .xp .yr { color: var(--muted); }
-        .xp .co { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 500; }
-        .xp .co::before {
-            content: "";
-            flex: none;
-            width: 10px;
-            height: 10px;
-            border-radius: 3px;
-            background: var(--c);
-            transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.4, 1);
-        }
-        .xp:hover .co::before, .xp.is-on .co::before { transform: scale(1.35) rotate(45deg); }
-        .xp .role { color: var(--soft); text-align: right; }
-        .xp .tag {
-            margin-left: 4px;
-            padding: 1px 8px;
-            border-radius: 999px;
-            background: color-mix(in srgb, var(--c) 14%, transparent);
-            color: color-mix(in srgb, var(--c) 80%, black);
-            font-family: var(--mono);
-            font-size: 11px;
-            font-weight: 400;
-            white-space: nowrap;
-        }
-
-        /* ---------- Projects ---------- */
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 48px 36px;
-            padding-top: 22px;
-        }
-
-        .card { display: block; color: var(--soft); }
-
-        .card-media {
-            position: relative;
-            aspect-ratio: 16 / 11;
-            border-radius: 16px;
-            overflow: hidden;
-            background: #ece6db;
-            box-shadow: 0 0 0 1px rgba(34, 32, 28, 0.06);
-            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
-        }
-
-        .card:hover .card-media {
-            transform: translateY(-4px);
-            box-shadow: 0 0 0 2px var(--c), 0 22px 40px -24px color-mix(in srgb, var(--c) 70%, black);
-        }
-
-        .card-media img, .card-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-        .card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; }
-        .card-title strong {
-            font-family: var(--serif);
-            font-weight: 500;
-            font-size: 22px;
-            letter-spacing: -0.015em;
-            color: var(--ink);
-        }
-        .card-title .mono { color: var(--muted); white-space: nowrap; }
-        .card p { margin-top: 2px; font-size: 15.5px; line-height: 1.5; }
-        .card .arrow { display: inline-block; color: var(--c); transition: transform 0.25s; }
-        .card:hover .arrow { transform: translate(3px, -3px); }
-
-        /* Typeset previews for projects without a screenshot. */
-        .type-preview { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 22px 24px; }
-        .formula { background: #fbf8f2; font-family: var(--serif); font-size: 19px; color: var(--ink); gap: 6px; }
-        .formula .dim { font-size: 14px; color: var(--muted); }
-        .formula svg { width: 100%; height: auto; margin-top: 10px; }
-        .bionic { background: #f1f5fb; font-family: var(--serif); font-size: 18px; line-height: 1.55; color: #7b8494; }
-        .bionic b { color: var(--ink); font-weight: 650; }
-
-        /* ---------- Personal ---------- */
-        .wip { margin-top: 72px; color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 19px; }
-
-        .further {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-            color: var(--ink);
-            font-weight: 500;
-            border-bottom: 1.5px solid var(--amber);
-            transition: color 0.2s;
-        }
-        .further span { display: inline-block; transition: transform 0.25s; color: var(--amber); }
-        .further:hover span { transform: translateX(4px); }
-
-        /* ---------- The pixel stage ---------- */
-        .stage-bar {
-            display: flex;
-            justify-content: space-between;
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-
-        /* The whole 32x32 grid is drawn on one canvas (see the pixel-stage script):
-           far cheaper than animating 1,024 separate elements. */
-        .grid {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1;
-        }
-
-        .grid canvas { display: block; width: 100%; height: 100%; }
-
-        .stage-cap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-height: 24px;
-            margin-top: 18px;
-            color: var(--soft);
-        }
-
-        .stage-cap .sw {
-            flex: none;
-            width: 10px;
-            height: 10px;
-            border-radius: 3px;
-            background: var(--sw, var(--jade));
-            transition: background 0.3s;
-        }
-
-        .stage-cap .caret { display: inline-block; width: 7px; height: 13px; margin-left: 2px; vertical-align: -2px; background: var(--muted); animation: blink 1s steps(1) infinite; }
-
-        /* ---------- Small screens: intro, then the grid, then experience ---------- */
-        @media (max-width: 900px) {
-            .top { grid-template-columns: 1fr auto; padding: 22px 22px; }
-            .nav { grid-column: 1 / -1; order: 3; gap: 22px; margin-top: 6px; font-size: 15px; }
-            .hero {
-                --stage: min(100%, 420px);
-                grid-template-columns: minmax(0, 1fr);
-                grid-template-areas: "intro" "stage" "exp";
-                min-height: 0;
-                padding: 24px 22px 24px;
-            }
-            .stage { margin-top: 32px; }
-            .exp { margin-top: 40px; }
-            .scroll-cue { display: none; }
-            .page { padding: 0 22px 100px; }
-            .cards { grid-template-columns: minmax(0, 1fr); }
-            .xp { grid-template-columns: 44px minmax(0, 1fr); }
-            .xp .role { grid-column: 2; text-align: left; margin-top: -8px; font-size: 14.5px; }
-            .sec-head .hint { display: none; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+        @media (max-width: 560px) {
+            .row { grid-template-columns: 22px 1fr 48px; }
+            .row .role { display: none; }
+            .row .co { color: var(--soft); }
+            .projects .row { grid-template-columns: 1fr 48px; }
+            .projects .row .desc { display: none; }
         }
     </style>
 </head>
 <body>
-    <header class="top">
-        <span class="brand">
-            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            Giovanni Vitale
-        </span>
-        <nav class="nav" aria-label="Sections">
-            <a href="#top">Home</a>
-            <a href="#projects">Projects</a>
-            <a data-track="About" data-section="header" href="about.html">About</a>
-        </nav>
-        <nav class="icons" aria-label="Contact">
-            <a class="icon" data-track="LinkedIn" data-section="header" href="https://www.linkedin.com/in/giovanni-v/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a class="icon" data-track="GitHub" data-section="header" href="https://github.com/giovannivitale4722" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            </a>
-            <a class="icon" data-track="Email" data-section="header" href="mailto:gioyvitale@gmail.com" aria-label="Email" title="Email">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-        </nav>
-    </header>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <button type="button" class="tree" id="tree" aria-label="Turn the star on for light mode, off for dark mode">
+        <svg viewBox="0 0 40 50" aria-hidden="true">
+            <path class="t" d="M20 6 L33 22 H7 Z"/>
+            <path class="t" d="M20 14 L36 33 H4 Z"/>
+            <path class="t" d="M20 23 L39 45 H1 Z"/>
+            <circle class="bauble" cx="14" cy="28" r="1.8" fill="var(--red)"/>
+            <circle class="bauble" cx="26" cy="38" r="1.8" fill="var(--gold)" style="animation-delay:-1s"/>
+            <circle class="bauble" cx="22" cy="19" r="1.5" fill="#fff" style="animation-delay:-.5s"/>
+            <circle class="halo" cx="20" cy="6" r="9"/>
+            <polygon class="star" points="20,0 21.8,4.4 26.4,4.6 22.8,7.5 24,12 20,9.4 16,12 17.2,7.5 13.6,4.6 18.2,4.4"/>
+        </svg>
+    </button>
 
-    <div class="hero-wrap">
-        <main class="hero">
-            <div class="intro">
-                <h1>Giovanni Vitale</h1>
-                <p class="lede">
-                    an engineer who loves <span class="w w-puzzles" data-draw="puzzles" tabindex="0">puzzles</span>,
-                    studying CS &amp; math at <span class="w w-sbu" data-draw="sbu" tabindex="0">Stony Brook</span>,
-                    building at <span class="w w-ibm" data-draw="ibm" tabindex="0">IBM</span>,
-                    and joining <span class="w w-stripe" data-draw="stripe" tabindex="0">Stripe</span> this winter.
-                </p>
-                <p class="prev">
-                    Before this I interned at <span class="w w-amazon" data-draw="amazon" tabindex="0">Amazon</span>
-                    and <span class="w w-acadia" data-draw="acadia" tabindex="0">Acadia Analytics</span>.
-                    I'm into distributed systems, infrastructure, and anything with a hard problem in it.
-                </p>
+    <main id="top">
+        <header class="top fade">
+            <span class="meta"><span id="clock">--:--:--</span> · NY</span>
+            <div class="icons">
+                    <a href="https://github.com/giovannivitale4722" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/giovanni-v/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+                    </a>
+                    <a href="mailto:gioyvitale@gmail.com" aria-label="Email" title="Email">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    </a>
             </div>
+        </header>
 
-            <div class="exp" id="experience" aria-labelledby="exp" data-view="experience">
-                <div class="sec-head">
-                    <h2 id="exp">Experience</h2>
-                    <span class="mono hint">hover over a row →</span>
-                </div>
-                <div class="xp" data-draw="stripe" style="--c:#635bff"><span class="yr mono">2027</span><span class="co">Stripe <span class="tag">incoming · winter</span></span><span class="role">Software Engineer Intern</span></div>
-                <div class="xp" data-draw="ibm" style="--c:#0f62fe"><span class="yr mono">2026</span><span class="co">IBM</span><span class="role">Software Engineer Intern</span></div>
-                <div class="xp" data-draw="amazon" style="--c:#ff9900"><span class="yr mono">2026</span><span class="co">Amazon</span><span class="role">Software Engineer Intern</span></div>
-                <div class="xp" data-draw="acadia" style="--c:#1f5aa6"><span class="yr mono">2025</span><span class="co">Acadia Analytics</span><span class="role">Software Engineer Intern</span></div>
-                <div class="xp" data-draw="sbu" style="--c:#8f2727"><span class="yr mono">now</span><span class="co">Stony Brook University</span><span class="role">Computer Science &amp; Math</span></div>
-            </div>
+        <div class="intro">
+            <h1 class="fade" style="animation-delay:.05s">Giovanni Vitale</h1>
+            <p class="fade" style="animation-delay:.12s">
+                Hi, I'm Gio. I'm an engineer who loves <a class="u" href="#projects">puzzles</a>, studying computer science
+                and math at <a class="u" href="https://www.stonybrook.edu" target="_blank" rel="noopener">Stony Brook</a>.
+                These days I'm building agent workflows at IBM, and this winter I'm joining Stripe.
+            </p>
+            <p class="fade" style="animation-delay:.19s">I'm into distributed systems, infrastructure, and anything with a hard problem in it. Happy holidays, and thanks for stopping by.</p>
+        </div>
 
-            <aside class="stage" aria-label="Pixel display">
-                <div class="stage-bar mono"><span class="fig">fig. 00 — home</span><span>32 × 32</span></div>
-                <div class="grid" role="img" aria-label="Pixel drawing"></div>
-                <p class="stage-cap mono" aria-live="polite"><span class="sw"></span><span class="cap-t"></span><span class="caret" aria-hidden="true"></span></p>
-            </aside>
-        </main>
-        <a class="scroll-cue mono" href="#projects">projects <span aria-hidden="true">↓</span></a>
-    </div>
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-    <div class="page">
-        <section id="projects" aria-labelledby="proj" data-view="projects">
-            <div class="sec-head">
-                <span class="mono">02</span>
-                <h2 id="proj">Projects</h2>
-            </div>
-            <div class="cards">
-                <a class="card" style="--c:#9b7be0" data-track="pr-guide" data-section="projects" href="https://www.giovitale.com/pr-guide-site/" target="_blank" rel="noopener">
-                    <div class="card-media">
-                        <video src="assets/pr-guide-tour.mp4" poster="assets/pr-guide-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="pr-guide demo: a pull request's files regroup into chapters, then a reviewer steps through each one"></video>
-                    </div>
-                    <div class="card-title"><strong>pr-guide <span class="arrow">↗</span></strong><span class="mono">2026</span></div>
-                    <p>Big pull requests, read in chapters.</p>
-                </a>
-                <a class="card" style="--c:#990000" data-track="SBU Easy A" data-section="projects" href="https://www.linkedin.com/posts/giovanni-v_my-site-got-thousands-of-users-in-3-days-activity-7394822093907005440-4doe" target="_blank" rel="noopener">
-                    <div class="card-media">
-                        <video src="assets/sbu-easy-a.mp4" poster="assets/sbu-easy-a.png" autoplay muted loop playsinline preload="metadata" aria-label="SBU Easy A demo"></video>
-                    </div>
-                    <div class="card-title"><strong>SBU Easy A <span class="arrow">↗</span></strong><span class="mono">2025</span></div>
-                    <p>Thousands of users in three days, then taken down.</p>
-                </a>
-                <a class="card" style="--c:#5fbf6a" data-track="GreenPrint" data-section="projects" href="https://github.com/giovannivitale4722/GreenPrintFinal" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="assets/greenprint-dashboard.png" alt="GreenPrint dashboard" loading="lazy"></div>
-                    <div class="card-title"><strong>GreenPrint <span class="arrow">↗</span></strong><span class="mono">next.js</span></div>
-                    <p>AI carbon tracker built on your bank transactions.</p>
-                </a>
-                <a class="card" style="--c:#990000" data-track="Seawolf Course Finder" data-section="projects" href="https://github.com/giovannivitale4722/stony-brook-course-recommender" target="_blank" rel="noopener">
-                    <div class="card-media"><img src="assets/seawolf-course-finder.png" alt="Seawolf Course Finder" loading="lazy"></div>
-                    <div class="card-title"><strong>Seawolf Course Finder <span class="arrow">↗</span></strong><span class="mono">python</span></div>
-                    <p>NLP course recommendations for Stony Brook.</p>
-                </a>
-                <a class="card" style="--c:#2f9e74" data-track="Black-Scholes" data-section="projects" href="https://www.giovitale.com/BlackScholes-OptionsPricing/" target="_blank" rel="noopener">
-                    <div class="card-media">
-                        <div class="type-preview formula" aria-hidden="true">
-                            <div>C = S·N(d₁) − K·e<sup>−rT</sup>·N(d₂)</div>
-                            <div class="dim">d₁ = [ln(S/K) + (r + σ²/2)T] / σ√T</div>
-                            <svg viewBox="0 0 300 70"><path d="M0 64 C60 64 90 60 120 48 S180 14 220 8 S280 4 300 4" fill="none" stroke="#2f9e74" stroke-width="2.4" stroke-linecap="round"/><path d="M0 64 L130 64 L300 10" fill="none" stroke="#f08a3c" stroke-width="1.6" stroke-dasharray="4 5"/></svg>
-                        </div>
-                    </div>
-                    <div class="card-title"><strong>Black-Scholes <span class="arrow">↗</span></strong><span class="mono">javascript</span></div>
-                    <p>Live options pricing with visual Greeks.</p>
-                </a>
-                <a class="card" style="--c:#4a8fd9" data-track="Bionic Reading" data-section="projects" href="https://github.com/giovannivitale4722/Bionic-Reading-and-more-" target="_blank" rel="noopener">
-                    <div class="card-media">
-                        <p class="type-preview bionic" aria-hidden="true"><span><b>Bio</b>nic <b>rea</b>ding <b>gui</b>des <b>yo</b>ur <b>ey</b>es <b>thr</b>ough <b>te</b>xt <b>b</b>y <b>bold</b>ing <b>th</b>e <b>fi</b>rst <b>let</b>ters <b>o</b>f <b>ea</b>ch <b>wo</b>rd, <b>s</b>o <b>yo</b>u <b>re</b>ad <b>fas</b>ter.</span></p>
-                    </div>
-                    <div class="card-title"><strong>Bionic Reading <span class="arrow">↗</span></strong><span class="mono">chrome</span></div>
-                    <p>Chrome extension, hackathon winner.</p>
-                </a>
+        <section class="fade" style="animation-delay:.26s">
+            <h2>Work Life</h2>
+            <div class="rows">
+                <div class="row"><img class="logo" src="assets/logos/stripe.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Stripe<span class="soon">soon</span></span><time>2027</time></div>
+                <div class="row"><img class="logo" src="assets/ibm-logo.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">IBM</span><time>Now</time></div>
+                <div class="row"><img class="logo" src="assets/logos/amazon.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Amazon</span><time>2026</time></div>
+                <div class="row"><img class="logo" src="assets/logos/acadia.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Acadia Analytics</span><time>2025</time></div>
+                <div class="row"><img class="logo" src="assets/logos/stonybrook.png" alt=""><span class="role">Teaching Assistant</span><span class="co">Stony Brook</span><time>2025</time></div>
             </div>
         </section>
 
-        <p class="wip">This site is a work in progress. More to come soon!</p>
-        <a class="further" data-track="If you've made it this far" data-section="home" href="about.html">If you've made it this far, there's a bit more about me <span aria-hidden="true">→</span></a>
-    </div>
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <section class="fade" style="animation-delay:.33s">
+            <h2>Highlights</h2>
+            <ul class="orn">
+                <li><span>Built <a class="u" href="https://www.linkedin.com/posts/giovanni-v_my-site-got-thousands-of-users-in-3-days-activity-7394822093907005440-4doe" target="_blank" rel="noopener">SBU Easy A</a>, used by 5,100+ students in three days</span></li>
+                <li><span>Shipped an AI agent eval tool for Amazon's brand research org</span></li>
+                <li><span>Engineered backtesting infrastructure for traders at Acadia Analytics</span></li>
+                <li><span>Won <a class="u" href="https://github.com/giovannivitale4722/Bionic-Reading-and-more-" target="_blank" rel="noopener">HopperHacks</a> and the SBU Datathon in 2025</span></li>
+                <li><span>Top 5% nationally on the <a class="u" href="https://en.wikipedia.org/wiki/American_Mathematics_Competitions" target="_blank" rel="noopener">AMC</a>, qualifying for the AIME</span></li>
+                <li><span>Reached rank 1 North American tank in <a class="u" href="https://overwatch.blizzard.com/" target="_blank" rel="noopener">Overwatch</a></span></li>
+            </ul>
+        </section>
+
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <section class="projects fade" id="projects" style="animation-delay:.4s">
+            <h2>Projects</h2>
+            <div class="rows">
+                <div class="row"><a href="https://www.giovitale.com/pr-guide-site/" target="_blank" rel="noopener">pr-guide<span>↗</span></a><span class="desc">Big pull requests, read in chapters</span><time>2026</time></div>
+                <div class="row"><a href="https://www.linkedin.com/posts/giovanni-v_my-site-got-thousands-of-users-in-3-days-activity-7394822093907005440-4doe" target="_blank" rel="noopener">SBU Easy A<span>↗</span></a><span class="desc">5,100 users, then taken down</span><time>2025</time></div>
+                <div class="row"><a href="https://github.com/giovannivitale4722/GreenPrintFinal" target="_blank" rel="noopener">GreenPrint<span>↗</span></a><span class="desc">Carbon tracker on bank transactions</span><time>2025</time></div>
+                <div class="row"><a href="https://github.com/giovannivitale4722/stony-brook-course-recommender" target="_blank" rel="noopener">Seawolf Course Finder<span>↗</span></a><span class="desc">NLP course recommendations</span><time>2025</time></div>
+                <div class="row"><a href="https://www.giovitale.com/Partridge-tiling-puzzle/" target="_blank" rel="noopener">Partridge Tiling<span>↗</span></a><span class="desc">Drag-and-drop puzzle solver</span><time>2025</time></div>
+                <div class="row"><a href="https://www.giovitale.com/BlackScholes-OptionsPricing/" target="_blank" rel="noopener">Black-Scholes<span>↗</span></a><span class="desc">Live options pricing</span><time>2025</time></div>
+                <div class="row"><a href="https://github.com/giovannivitale4722/Bionic-Reading-and-more-" target="_blank" rel="noopener">Bionic Reading<span>↗</span></a><span class="desc">Chrome extension, hackathon winner</span><time>2025</time></div>
+            </div>
+        </section>
+
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+        <footer class="fade" style="animation-delay:.47s">
+            <span>Wishing you a warm winter · say hi at <a href="mailto:gioyvitale@gmail.com">gioyvitale@gmail.com</a></span>
+        </footer>
+    </main>
 
 
     <script>
-        // The pixel stage: hovering anything in the hero with data-draw redraws the grid,
-        // rippling outward from the centre of the new drawing.
-        (function () {
-            var GLYPHS = {"sbu":{"rows":["................................","................................",".........ssssssswssswwsssww.....",".....ssssssssssswssswwssswwss...","...ssssssssssssswssswwssswwsss..","...ssssssssssssswssswsssswssss..","...ssssssssssssswssswssswwssss..","...ssssssssssssswsswwssswwsss...","...ssssssssssssswsswwssswwsss...","...sssssswsssssswsswwssswssssw..","...ssssswwsssssswsswwsswwsssww..","...ssssswwwssssswsswwsswwsssw...","...sswwwwwwwwssswsswssswwsssw...","...ssswwwwwwsssswsswssswssswws..","...sssswwwwssssswsswssswsssws...","...sssswwwwwsssswsswsswwsswws...","...ssswwssswsssswsswsswwsswws...","...ssssssssssssswswwsswssswss...","....sssssssssssswswwsswsswws....","....sssssssssssswswsswwsswss....","....sssssssssssssswsswssswss....",".....ssssssssssssswsswsswws.....",".....ssssssssssssswsswsswss.....","......sssssssssssswsswssws......",".......ssssssssssswswssws.......","........sssssssssswswssw........","........sssssssssssswssw........",".........sssssssswsswsw.........","...........sssssswsws...........","............ssssswsw............","..............sssw..............","................................"],"pal":{"s":"#8f2727","w":"#ffffff"}},"amazon":{"rows":["................................","................................",".............kkkkkk.............","...........kkkkkkkkkk...........","..........kkkkkkkkkkkk..........",".........kkkkkkkkkkkkkk.........","........kkkkkk....kkkkk.........","........kkkkk.....kkkkk.........","..........kkk.....kkkkk.........","..................kkkkk.........","...............kkkkkkkk.........","...........kkkkkkkkkkkk.........","..........kkkkkkkkkkkkk.........",".........kkkkkk...kkkkk.........","........kkkkkk....kkkkk.........","........kkkkk.....kkkkk.........","........kkkkk.....kkkkk.........","........kkkkk.....kkkkkk........","........kkkkk....kkkkkkk........","........kkkkkkkkkkkkkkkkk.......","........kkkkkkkkkkkkkkkkk.......",".........kkkkkkkkk..kkk.........","...........kkkkk.....k..........",".........................oooo...","....o.......................o...",".....oo...................o.o...","......ooo..............ooo......","........oooooo.....ooooo...o....",".........oooooooooooooo.........","............oooooooo............","................................","................................"],"pal":{"k":"#1b1b1b","o":"#ff9900"}},"acadia":{"rows":["................................","...............bb...............","...............bb...............","...............bb...............","..............bbbb..............",".............bbbbbb.............","............bbbbbbbbb...........","...........bbbbbbbbbbb..........","...........byybyybyyb...........","...........byybyybyyb...........","...........bbbbbbbbbb...........","...........byybyybyyb...........","...........byybyybyyb...........","...........bbbbbbbbbb...........","..........bbbbbbbbbbbb..........","................................","...........bbbbbbbbbb...........","...........bbbbbbbbbb...........","...........bbbbwwbbbb...........","...........bbbbwwbbbb...........","...........bbbbwwbbbb...........","...........bbbbbbbbbbb..........","..........bbbbbbbbbbbb..........","..........bbbbbbbbbbbb..........","..........bbbbbbbbbbbb..........","..........bbbbbbbbbbbb..........","..........bbbbbbbbbbbb..........","..........bbwwwwwwwwbb..........","...........bbbbbbbbb............","........bbbbbbbbbbbbbbbb........","......bbbbbbbbbbbbbbbbbbbb......","................................"],"pal":{"b":"#1f5aa6","y":"#ffc61a","w":"#ffffff"}},"ibm":{"rows":["................................","................................","................................","................................","................................","................................","................................","................................",".bbbbb..bbbbbbbb...bbbb....bbbb.","................................","..bbb....bbb..bbb...bbbbbbbbbb..","................................","..bbb....bbb..bbb...bbb.bb.bbb..","................................","..bbb....bbbbbb.....bbb....bbb..","................................","..bbb....bbb..bbb...bbb....bbb..","................................","..bbb....bbb..bbb...bbb....bbb..","................................","..bbb....bbb.bbbb...bbb....bbb..","................................",".bbbbb..bbbbbbbb...bbbbb..bbbbb.","................................","................................","................................","................................","................................","................................","................................","................................","................................"],"pal":{"b":"#0f62fe"}},"stripe":{"rows":["................................","................................","......pppppppppppppppppppp......","....pppppppppppppppppppppppp....","...pppppppppppppppppppppppppp...","...pppppppppppppppppppppppppp...","..ppppppppppwwwwwwwppppppppppp..","..ppppppppwwwwwwwwwwwppppppppp..","..pppppppwwwwwwwwwwwwwpppppppp..","..ppppppwwwwwwppwwwwwwwppppppp..","..ppppppwwwwwppppwwwwwwppppppp..","..ppppppwwwwwpppppwwwwwppppppp..","..ppppppwwwwwwwwpppppppppppppp..","..ppppppwwwwwwwwwwwwpppppppppp..","..pppppppwwwwwwwwwwwwwpppppppp..","..ppppppppwwwwwwwwwwwwwppppppp..","..ppppppppppwwwwwwwwwwwppppppp..","..ppppppppppppppwwwwwwwwpppppp..","..ppppppwwwwppppppwwwwwwpppppp..","..pppppwwwwwwpppppwwwwwwpppppp..","..pppppwwwwwwpppppwwwwwwpppppp..","..ppppppwwwwwwwwwwwwwwwppppppp..","..ppppppwwwwwwwwwwwwwwwppppppp..","..pppppppwwwwwwwwwwwwppppppppp..","..pppppppppwwwwwwwwppppppppppp..","..pppppppppppppppppppppppppppp..","...pppppppppppppppppppppppppp...","...pppppppppppppppppppppppppp...","....pppppppppppppppppppppppp....","......pppppppppppppppppppp......","................................","................................"],"pal":{"p":"#635bff","w":"#ffffff"}},"puzzles":{"rows":["................................","................................",".............qq.................","...........qqqqqq...............","..........qqqqqqqq..............","..........qqqqqqqq..............","..........qqqqqqqq..............","..........qqqqqqqq..............","..........qqqqqqqq..............","....qqqqqqqqqqqqqqqqqqqq........","....qqQQQQQqqqqqqqqqqqqq........","....qqQQqqqqqqqqqqqqqqqq........","....qqQQqqqqqqqqqqqqqqqq........","....qqQQqqqqqqqqqqqqqqqq........","....qqQQqqqqqqqqqqqqqqqq........",".....qqqqqqqqqqqqqqqqqqq.qqqq...",".......qqqqqqqqqqqqqqqqqqqqqqq..","........qqqqqqqqqqqqqqqqqqqqqqq.","........qqqqqqqqqqqqqqqqqqqqqqq.","........qqqqqqqqqqqqqqqqqqqqqqq.","........qqqqqqqqqqqqqqqqqqqqqqq.",".......qqqqqqqqqqqqqqqqqqqqqqq..","......qqqqqqqqqqqqqqqqqq.qqqq...","....qqqqqqqqqqqqqqqqqqqq........","....qqqqqqqqqqqqqqqqqqqq........","....qqqqqqqqqqqqqqqqqqqq........","....qqqqqqq......qqqqqqq........","....qqqqqqq......qqqqqqq........","....qqqqqq........qqqqqq........","................................","................................","................................"],"pal":{"q":"#8a63d8","Q":"#c8b4f4"}}};
+    (function () {
+        // Live clock in New York time.
+        var clock = document.getElementById('clock');
+        var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit' });
+        function tick() { clock.textContent = fmt.format(new Date()); }
+        tick(); setInterval(tick, 1000);
 
-            var CAPTIONS = {
-                home:    { fig: 'home',        text: 'hover over the colourful words',                 c: '#2f9e74' },
-                puzzles: { fig: 'puzzles',     text: 'the thing I do for fun',                    c: '#8a63d8' },
-                sbu:     { fig: 'stony brook', text: 'Stony Brook University · CS & Math',        c: '#8f2727' },
-                ibm:     { fig: 'ibm',         text: 'IBM · Software Engineer Intern · 2026',     c: '#0f62fe' },
-                stripe:  { fig: 'stripe',      text: 'Stripe · incoming SWE Intern · this winter', c: '#635bff' },
-                amazon:  { fig: 'amazon',      text: 'Amazon · Software Engineer Intern · 2026',  c: '#ff9900' },
-                acadia:  { fig: 'acadia',      text: 'Acadia Analytics · SWE Intern · 2025',      c: '#1f5aa6' }
-            };
-            var ORDER = Object.keys(CAPTIONS);
-
-            var N = 32;
-            var grid = document.querySelector('.grid');
-            var fig = document.querySelector('.stage .fig');
-            var cap = document.querySelector('.cap-t');
-            var sw = document.querySelector('.stage-cap .sw');
-            var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var cells = [];
-
-            // Each pixel's state; everything is animated by time, not by the DOM.
-            //   col / a0 -> a1 from fadeAt : the lit colour fading in or out
-            //   sqAt / sq                  : a quick squash when it changes
-            for (var r = 0; r < N; r++) {
-                for (var c = 0; c < N; c++) {
-                    cells.push({ r: r, c: c, color: null, col: null, a0: 0, a1: 0, fadeAt: 0, sqAt: -1e9, sq: 1 });
-                }
+        // Snow: a few hundred soft flakes at most, drifting on a slow sine wind.
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var cv = document.getElementById('snow'), ctx = cv.getContext('2d'), flakes = [], W, H, dpr;
+        var snowing = !reduce;
+        function resize() {
+            dpr = Math.min(2, window.devicePixelRatio || 1);
+            W = innerWidth; H = innerHeight;
+            cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            var n = Math.round(Math.min(160, W * H / 9000));
+            while (flakes.length < n) flakes.push(flake(true));
+            flakes.length = n;
+        }
+        function flake(anywhere) {
+            var z = Math.random();
+            return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: .6 + z * 2, v: .25 + z * .7, a: Math.random() * 6.28, s: .004 + Math.random() * .01, o: .35 + z * .65 };
+        }
+        var color = '';
+        function frame() {
+            if (!snowing) { ctx.clearRect(0, 0, W, H); return; }
+            color = getComputedStyle(document.documentElement).getPropertyValue('--snow');
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = color;
+            for (var i = 0; i < flakes.length; i++) {
+                var f = flakes[i];
+                f.a += f.s; f.y += f.v; f.x += Math.sin(f.a) * .35;
+                if (f.y > H + 6) { flakes[i] = flake(false); continue; }
+                ctx.globalAlpha = f.o;
+                ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
             }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(frame);
+        }
+        resize(); addEventListener('resize', resize);
 
-            // ---- Canvas renderer ----
-            var FADE = 200, SQUASH_MS = 340, INTRO_MS = 500;
-            var BREATHE_S = 4.2, BREATHE_DEPTH = 0.55;
-            var canvas = document.createElement('canvas');
-            grid.appendChild(canvas);
-            var ctx = canvas.getContext('2d');
-            var OFF = getComputedStyle(document.documentElement).getPropertyValue('--px-off').trim() || '#e9e3d8';
-            var size = 0, dpr = 1, born = performance.now(), visible = true, raf = 0;
-
-            function resize() {
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
-                size = grid.clientWidth;
-                canvas.width = Math.round(size * dpr);
-                canvas.height = Math.round(size * dpr);
-                if (still) render(performance.now());
-            }
-
-            function easeOutBack(x) { var k = 1.70158; return 1 + (k + 1) * Math.pow(x - 1, 3) + k * Math.pow(x - 1, 2); }
-            function easeInOut(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
-
-            function litAlpha(cell, now) {
-                var t = (now - cell.fadeAt) / FADE;
-                if (t <= 0) return cell.a0;
-                if (t >= 1) return cell.a1;
-                return cell.a0 + (cell.a1 - cell.a0) * easeInOut(t);
-            }
-
-            function scaleOf(cell, now) {
-                var s = 1;
-                if (!still) {
-                    var intro = (now - born - (cell.r * 11 + cell.c * 6)) / INTRO_MS;   // the initial pop-in
-                    s = intro <= 0 ? 0 : intro >= 1 ? 1 : easeOutBack(intro);
-                    var q = (now - cell.sqAt) / SQUASH_MS;                              // squash when repainted
-                    if (q > 0 && q < 1) {
-                        s *= q < 0.4 ? 1 - (1 - cell.sq) * easeInOut(q / 0.4)
-                                     : cell.sq + (1 - cell.sq) * easeOutBack((q - 0.4) / 0.6);
-                    }
-                }
-                return s;
-            }
-
-            function render(now) {
-                if (!size) return;
-                // Same geometry as the old CSS grid: 32 tiles with a 2–3px gap between them.
-                var gap = Math.min(3, Math.max(2, window.innerWidth * 0.0022)) * dpr;
-                var tile = (canvas.width - gap * (N - 1)) / N;
-                var step = tile + gap;
-                var t = (now - born) / 1000;
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (var i = 0; i < cells.length; i++) {
-                    var cell = cells[i];
-                    var s = scaleOf(cell, now);
-                    if (s <= 0.01) continue;
-                    var w = tile * s, x = cell.c * step + (tile - w) / 2, y = cell.r * step + (tile - w) / 2;
-                    var rad = w * 0.3;
-                    // empty tile, breathing in a slow diagonal wave
-                    var phase = still ? 0 : ((t + (cell.r + cell.c) * 0.09) / BREATHE_S) % 1;
-                    ctx.globalAlpha = 1 - BREATHE_DEPTH * (0.5 - 0.5 * Math.cos(phase * 2 * Math.PI));
-                    ctx.fillStyle = OFF;
-                    ctx.beginPath();
-                    ctx.roundRect ? ctx.roundRect(x, y, w, w, rad) : ctx.rect(x, y, w, w);
-                    ctx.fill();
-                    // lit colour on top
-                    var a = litAlpha(cell, now);
-                    if (a > 0.005 && cell.col) {
-                        ctx.globalAlpha = a;
-                        ctx.fillStyle = cell.col;
-                        ctx.fill();
-                    }
-                }
-                ctx.globalAlpha = 1;
-            }
-
-            function loop(now) {
-                raf = requestAnimationFrame(loop);
-                if (visible) render(now);
-            }
-
-            if ('ResizeObserver' in window) new ResizeObserver(resize).observe(grid);
-            else addEventListener('resize', resize);
-            resize();
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(grid);
-            }
-            if (!still) raf = requestAnimationFrame(loop);
-
-            var current = null;
-            var typing = null;
-
-            function caption(name) {
-                var info = CAPTIONS[name];
-                fig.textContent = 'fig. ' + String(ORDER.indexOf(name)).padStart(2, '0') + ' — ' + info.fig;
-                sw.style.setProperty('--sw', info.c);
-                clearInterval(typing);
-                if (still) { cap.textContent = info.text; return; }
-                var i = 0;
-                cap.textContent = '';
-                typing = setInterval(function () {
-                    cap.textContent = info.text.slice(0, ++i);
-                    if (i >= info.text.length) clearInterval(typing);
-                }, 16);
-            }
-
-            // ---- Painting a pixel ----
-            function paint(cell, color, delay, squash) {
-                var now = performance.now();
-                cell.color = color;
-                // Start the fade from wherever it currently is. Keep the old colour while
-                // fading out, so it never shifts hue on its way off.
-                cell.a0 = litAlpha(cell, now);
-                cell.a1 = color ? 1 : 0;
-                if (color) cell.col = color;
-                cell.fadeAt = still ? -1e9 : now + delay;
-                if (!still && squash) { cell.sqAt = now + delay; cell.sq = squash; }
-                if (still) render(now);
-            }
-
-            // ---- Home: a scrambled cube, drawn in 3D from a fixed three-quarter view ----
-            var CUBE_COLORS = {
-                j: [47, 158, 116], o: [240, 138, 60], y: [242, 193, 78],
-                v: [138, 99, 216], r: [226, 87, 76], b: [74, 143, 217]
-            };
-            var BODY = [34, 32, 28];
-            // Six faces: normal, in-face axes u and v, and nine scrambled stickers.
-            var FACES = [
-                { n: [0, 0, 1],  u: [1, 0, 0],  v: [0, -1, 0], s: 'jorvybojr' },
-                { n: [0, 0, -1], u: [-1, 0, 0], v: [0, -1, 0], s: 'ybvrjoyvb' },
-                { n: [1, 0, 0],  u: [0, 0, -1], v: [0, -1, 0], s: 'rvoyobjry' },
-                { n: [-1, 0, 0], u: [0, 0, 1],  v: [0, -1, 0], s: 'bjyorvvbo' },
-                { n: [0, 1, 0],  u: [1, 0, 0],  v: [0, 0, 1],  s: 'vyjobrjvy' },
-                { n: [0, -1, 0], u: [1, 0, 0],  v: [0, 0, -1], s: 'oryjvbroj' }
-            ];
-            var LIGHT = (function () { var l = [-0.45, 0.75, 0.6], m = Math.hypot(l[0], l[1], l[2]); return [l[0] / m, l[1] / m, l[2] / m]; })();
-            var SCALE = 5.5, GAP = 0.09;
-
-            function rotate(p, ry, rx) {
-                var x = p[0] * Math.cos(ry) + p[2] * Math.sin(ry);
-                var z = -p[0] * Math.sin(ry) + p[2] * Math.cos(ry);
-                var y = p[1];
-                return [x, y * Math.cos(rx) - z * Math.sin(rx), y * Math.sin(rx) + z * Math.cos(rx)];
-            }
-
-            function shade(rgb, k) {
-                return 'rgb(' + Math.round(rgb[0] * k) + ',' + Math.round(rgb[1] * k) + ',' + Math.round(rgb[2] * k) + ')';
-            }
-
-            var CUBE_YAW = Math.PI / 4, CUBE_TILT = 0.58;   // 45° turn shows both sides evenly; tilt shows the top
-
-            function cubeFrame(ry, rx) {
-                var faces = [];
-                FACES.forEach(function (f) {
-                    var n = rotate(f.n, ry, rx);
-                    if (n[2] <= 0.02) return;                     // facing away
-                    var u = rotate(f.u, ry, rx), v = rotate(f.v, ry, rx);
-                    var c = [n[0] * 1.5 - u[0] * 1.5 - v[0] * 1.5, n[1] * 1.5 - u[1] * 1.5 - v[1] * 1.5];
-                    var light = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
-                    faces.push({ f: f, c: c, u: u, v: v, det: u[0] * v[1] - u[1] * v[0], k: Math.min(1, 0.66 + 0.42 * light) });
-                });
-                var out = new Array(N * N);
-                for (var i = 0; i < N * N; i++) {
-                    var px = ((i % N) + 0.5 - N / 2) / SCALE, py = (N / 2 - (Math.floor(i / N) + 0.5)) / SCALE;
-                    out[i] = null;
-                    for (var k = 0; k < faces.length; k++) {
-                        var F = faces[k], dx = px - F.c[0], dy = py - F.c[1];
-                        var a = (dx * F.v[1] - dy * F.v[0]) / F.det;
-                        var b = (F.u[0] * dy - F.u[1] * dx) / F.det;
-                        if (a < 0 || a >= 3 || b < 0 || b >= 3) continue;
-                        var fa = a % 1, fb = b % 1;
-                        out[i] = (fa < GAP || fa > 1 - GAP || fb < GAP || fb > 1 - GAP)
-                            ? shade(BODY, F.k)
-                            : shade(CUBE_COLORS[F.f.s[Math.floor(b) * 3 + Math.floor(a)]], F.k);
-                        break;
-                    }
-                }
-                return out;
-            }
-
-            function colorsFor(name) {
-                if (name === 'home') return cubeFrame(CUBE_YAW, CUBE_TILT);
-                var g = GLYPHS[name];
-                return cells.map(function (cell) {
-                    var ch = g.rows[cell.r][cell.c];
-                    return ch === '.' ? null : g.pal[ch];
-                });
-            }
-
-            function centre(colors) {
-                var sr = 0, sc = 0, n = 0;
-                cells.forEach(function (cell, i) { if (colors[i]) { sr += cell.r; sc += cell.c; n++; } });
-                return n ? [sr / n, sc / n] : [15.5, 15.5];
-            }
-
-            // ---- Switching drawings: the old one fully clears, then the new one ripples in ----
-            var ERASE_STEP = 5, ERASE_FADE = 200, DRAW_STEP = 14, DRAW_FADE = 200;
-            var phase = null;
-
-            function draw(name) {
-                if (name === current || (name !== 'home' && !GLYPHS[name])) return;
-                current = name;
-                caption(name);
-                clearTimeout(phase);
-
-                // 1. Erase: lit pixels fade out, closing in on the old drawing's centre.
-                var lit = cells.filter(function (cell) { return cell.color; });
-                var oldC = centre(cells.map(function (cell) { return cell.color; }));
-                var far = 0;
-                lit.forEach(function (cell) { far = Math.max(far, Math.hypot(cell.r - oldC[0], cell.c - oldC[1])); });
-                lit.forEach(function (cell) {
-                    var delay = still ? 0 : (far - Math.hypot(cell.r - oldC[0], cell.c - oldC[1])) * ERASE_STEP;
-                    paint(cell, null, delay, 0.7);
-                });
-                var wait = still || !lit.length ? 0 : far * ERASE_STEP + ERASE_FADE;
-
-                // 2. Draw: the new drawing ripples outward from its own centre.
-                phase = setTimeout(function () {
-                    var next = colorsFor(name);
-                    var c0 = centre(next);
-                    cells.forEach(function (cell, i) {
-                        if (!next[i]) return;
-                        var dist = Math.hypot(cell.r - c0[0], cell.c - c0[1]);
-                        paint(cell, next[i], still ? 0 : dist * DRAW_STEP, 0.45);
-                    });
-                }, wait);
-            }
-
-            // Wire up every element that draws something.
-            var revert = null;
-            var active = null;
-
-            function enter(el) {
-                clearTimeout(revert);
-                if (active && active !== el) active.classList.remove('is-on');
-                active = el;
-                el.classList.add('is-on');
-                draw(el.dataset.draw);
-            }
-
-            function leave(el) {
-                el.classList.remove('is-on');
-                if (active === el) active = null;
-                clearTimeout(revert);
-                revert = setTimeout(function () { draw('home'); }, 900);
-            }
-
-            document.querySelectorAll('.hero [data-draw]').forEach(function (el) {
-                el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') enter(el); });
-                el.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') leave(el); });
-                el.addEventListener('focus', function () { enter(el); });
-                el.addEventListener('blur', function () { leave(el); });
-                // Touch: tapping a word (not a link) draws it and keeps it.
-                if (el.tagName !== 'A') el.addEventListener('click', function () { clearTimeout(revert); enter(el); });
-            });
-
-            // Intro: pixels pop in, then the home drawing ripples on.
-            setTimeout(function () {
-                if (!current) draw('home');
-            }, still ? 0 : 600);
-        })();
-    </script>
-
-    <script>
-        // Analytics: one readable "link_click" event per tracked link, plus a
-        // one-time "section_view" when a section first scrolls into view.
-        (function () {
-            if (typeof gtag !== 'function') return;
-            document.addEventListener('click', function (e) {
-                var a = e.target.closest('[data-track]');
-                if (!a) return;
-                gtag('event', 'link_click', {
-                    link_name: a.dataset.track,
-                    link_section: a.dataset.section || '',
-                    link_url: a.href,
-                    transport_type: 'beacon'
-                });
-            });
-            if (!('IntersectionObserver' in window)) return;
-            var seen = new IntersectionObserver(function (entries) {
-                entries.forEach(function (en) {
-                    if (!en.isIntersecting) return;
-                    gtag('event', 'section_view', { section_name: en.target.dataset.view });
-                    seen.unobserve(en.target);
-                });
-            }, { threshold: 0.4 });
-            document.querySelectorAll('[data-view]').forEach(function (el) { seen.observe(el); });
-        })();
+        // The tree's star is the light switch.
+        var tree = document.getElementById('tree');
+        function sync() { tree.setAttribute('aria-pressed', document.documentElement.dataset.theme !== 'dark'); }
+        tree.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('xmas-theme', next);
+            document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#0c1512' : '#f7f4ee';
+            sync();
+        });
+        sync();
+    })();
     </script>
 </body>
 </html>
