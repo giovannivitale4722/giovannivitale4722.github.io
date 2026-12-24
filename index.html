@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giovanni Vitale · Happy Holidays</title>
     <meta name="description" content="Giovanni Vitale — software engineer, CS & math at Stony Brook.">
-    <meta name="theme-color" content="#f7f4ee">
+    <meta name="theme-color" content="#f1f5fb">
     <script>
         // Set the theme before paint so there's no flash.
         (function () {
@@ -24,40 +24,41 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Jersey+15&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f7f4ee;
-            --bg-2: #e9efe9;
-            --text: #1b2a23;
-            --soft: #4a5550;
-            --muted: #8c948f;
-            --line: #e6e1d6;
-            --dot: #c2b9a8;
-            --red: #b8322c;
-            --pine: #2f6b4f;
-            --gold: #d4a23a;
-            --snow: rgb(150, 172, 190);
-            --link-line: rgba(27, 42, 35, .28);
-            --link-fill: rgba(212, 162, 58, .22);
+            --bg: #f1f5fb;
+            --bg-2: #dce6f5;
+            --text: #1f2742;
+            --soft: #4b546e;
+            --muted: #77819b;
+            --line: #d5deec;
+            --wire: #a9b7cf;
+            --red: #d9443d;
+            --pine: #2f8a5f;
+            --gold: #e9a92f;
+            --snow: rgb(158, 178, 202);
+            --link-line: rgba(31, 39, 66, .3);
+            --link-fill: rgba(255, 197, 80, .35);
             --sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+            --pixel: "Jersey 15", "Geist Mono", ui-monospace, monospace;
             --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
             color-scheme: light;
         }
         [data-theme="dark"] {
-            --bg: #0c1512;
-            --bg-2: #15241e;
-            --text: #eef0ea;
-            --soft: #b4bcb5;
-            --muted: #6e7a73;
-            --line: #1f2d27;
-            --dot: #4b5a53;
-            --red: #e0574f;
-            --pine: #5fb98c;
-            --gold: #f0c35a;
-            --snow: rgb(255, 255, 255);
-            --link-line: rgba(238, 240, 234, .3);
-            --link-fill: rgba(240, 195, 90, .16);
+            --bg: #0b1022;
+            --bg-2: #18224a;
+            --text: #f1f4ff;
+            --soft: #b3bcd8;
+            --muted: #7f8ab0;
+            --line: #232d52;
+            --wire: #46548a;
+            --red: #ff5f55;
+            --pine: #58d68d;
+            --gold: #ffcf4d;
+            --snow: rgb(236, 242, 255);
+            --link-line: rgba(241, 244, 255, .32);
+            --link-fill: rgba(255, 207, 77, .18);
             color-scheme: dark;
         }
 
@@ -77,59 +78,72 @@
         }
         ::selection { background: var(--text); color: var(--bg); }
 
-        /* The tree is the light switch: a lit star means light mode, a dark star means dark mode. */
+        /* The tree is the light switch: a lit star means light mode, a dark star means dark mode.
+           It is drawn at the same pixel size as the city. */
         .tree {
-            position: fixed; top: 22px; right: 30px; z-index: 5; width: 44px; height: 54px; padding: 0;
+            display: grid; place-items: center; width: 44px; height: 48px; margin: -12px -9px -8px -4px; padding: 0;
             border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
         }
-        .tree svg { width: 100%; height: 100%; overflow: visible; }
-        .tree .t { fill: var(--pine); transition: fill .4s; }
-        .tree .t:nth-of-type(2) { opacity: .85; } .tree .t:nth-of-type(3) { opacity: .7; }
-        .tree .star {
-            fill: var(--gold); transform-origin: 20px 6px;
-            filter: drop-shadow(0 0 5px var(--gold)) drop-shadow(0 0 12px rgba(240, 195, 90, .55));
-            transition: transform .6s cubic-bezier(.3, 1.6, .5, 1), fill .35s, filter .35s;
-        }
-        .tree .halo { fill: var(--gold); opacity: .22; transform-origin: 20px 6px; transition: opacity .35s, transform .5s; animation: halo 3s ease-in-out infinite; }
-        .tree .bauble { animation: twinkle 2.4s ease-in-out infinite; transition: opacity .35s; }
-        [data-theme="dark"] .tree .star { fill: #3a4842; filter: none; }
-        [data-theme="dark"] .tree .halo { opacity: 0; animation: none; }
-        [data-theme="dark"] .tree .bauble { opacity: .35; animation: none; }
-        .tree:hover .star { transform: rotate(72deg) scale(1.15); }
-        .tree:active .star { transform: rotate(72deg) scale(.9); }
-        .tree:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
-        @keyframes halo { 50% { transform: scale(1.25); opacity: .1; } }
+        .icons .tree svg { width: 26px; height: 36px; overflow: visible; shape-rendering: crispEdges; }
+        .tree .star { fill: #ffc53d; filter: drop-shadow(0 0 4px rgba(255, 190, 60, .8)); transition: fill .2s; }
+        [data-theme="dark"] .tree .star { fill: #46548a; filter: none; }
+        .tree .bauble { animation: twinkle 2.4s steps(1) infinite; }
+        .tree:hover svg { transform: translateY(-2px); }
+        .tree:hover .star { fill: #ffe08a; }
+        .tree:active svg { transform: none; }
+        .tree:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 
         /* Snow sits behind everything and ignores the pointer. */
         #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
         main { position: relative; z-index: 1; }
 
-        /* String of lights between sections */
-        .lights { display: flex; justify-content: space-between; align-items: flex-start; height: 18px; margin: 0 0 -6px; padding: 0 2px; position: relative; }
-        .lights::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-top: 1px solid var(--line); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
-        .lights i { width: 5px; height: 8px; border-radius: 50% 50% 45% 45%; margin-top: 3px; position: relative; animation: twinkle 2.4s ease-in-out infinite; }
-        .lights i:nth-child(3n+1) { background: var(--red); box-shadow: 0 0 6px var(--red); }
-        .lights i:nth-child(3n+2) { background: var(--gold); box-shadow: 0 0 6px var(--gold); animation-delay: -.8s; }
-        .lights i:nth-child(3n) { background: var(--pine); box-shadow: 0 0 6px var(--pine); animation-delay: -1.6s; }
-        @keyframes twinkle { 50% { opacity: .35; box-shadow: none; } }
-        @media (prefers-reduced-motion: reduce) { .lights i, .tree .halo, .tree .bauble { animation: none; } }
+        /* String of lights between sections: a stepped wire that dips every 72px, with a bulb every 24px. */
+        .lights { display: flex; height: 20px; margin: 0; position: relative; overflow: hidden; }
+        .lights::before {
+            content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: var(--wire);
+            --wire-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2h-2zM2 0h2v2h-2zM4 2h2v2h-2zM6 2h2v2h-2zM8 2h2v2h-2zM10 2h2v2h-2zM12 4h2v2h-2zM14 4h2v2h-2zM16 4h2v2h-2zM18 4h2v2h-2zM20 4h2v2h-2zM22 6h2v2h-2zM24 6h2v2h-2zM26 6h2v2h-2zM28 6h2v2h-2zM30 6h2v2h-2zM32 6h2v2h-2zM34 6h2v2h-2zM36 6h2v2h-2zM38 6h2v2h-2zM40 6h2v2h-2zM42 6h2v2h-2zM44 6h2v2h-2zM46 6h2v2h-2zM48 6h2v2h-2zM50 4h2v2h-2zM52 4h2v2h-2zM54 4h2v2h-2zM56 4h2v2h-2zM58 4h2v2h-2zM60 2h2v2h-2zM62 2h2v2h-2zM64 2h2v2h-2zM66 2h2v2h-2zM68 0h2v2h-2zM70 0h2v2h-2z'/%3E%3C/svg%3E");
+            -webkit-mask: var(--wire-shape) 2px 0 repeat-x; mask: var(--wire-shape) 2px 0 repeat-x;
+        }
+        .lights i { flex: 0 0 4px; height: 6px; margin: 10px 20px 0 0; position: relative; color: var(--red); background: currentColor; animation: twinkle 2.4s steps(1) infinite; }
+        .lights i::before { content: ""; position: absolute; left: 0; top: -2px; width: 4px; height: 2px; background: var(--wire); }
+        .lights i:nth-child(3n+1) { margin-top: 4px; }
+        .lights i:nth-child(3n+2) { color: var(--gold); animation-delay: -.8s; }
+        .lights i:nth-child(3n) { color: var(--pine); animation-delay: -1.6s; }
+        [data-theme="dark"] .lights i { box-shadow: 0 0 8px currentColor; }
+        @keyframes twinkle { 50% { opacity: .4; } }
+        @media (prefers-reduced-motion: reduce) { .lights i, .tree .bauble { animation: none; } }
 
 
-        /* The header line sits a little above the middle of the tree (the tree spans 22px to 76px). */
-        main { max-width: 600px; margin: 0 auto; padding: 32px 24px 120px; }
-        /* Too narrow for the tree to sit beside the column: drop the text below it instead. */
-        @media (max-width: 720px) { main { padding-top: 96px; } }
+        /* One column of words, and the city beside it. The city stays in view while the words scroll. */
+        main { max-width: 608px; margin: 0 auto; padding: 32px 24px 96px; }
+        .city { position: relative; margin: 6px 0 40px; display: grid; justify-items: center; }
+        .city canvas { display: block; position: relative; image-rendering: pixelated; }
+        /* Light the block gives off at night, and the shade under it by day. */
+        .city::before {
+            content: ""; position: absolute; left: 50%; bottom: -6%; width: 112%; height: 62%; transform: translateX(-50%);
+            background: radial-gradient(closest-side, rgba(120, 146, 196, .3), transparent);
+        }
+        [data-theme="dark"] .city::before { background: radial-gradient(closest-side, rgba(92, 112, 214, .32), transparent); }
+        @media (min-width: 1080px) and (min-height: 560px) {
+            main {
+                display: grid; grid-template-columns: minmax(0, 556px) auto; justify-content: space-between; align-items: start;
+                max-width: 1128px;
+            }
+            main > * { grid-column: 1; min-width: 0; }
+            main > header.top { grid-column: 1 / -1; }
+            main > .city { grid-column: 2; grid-row: 2 / span 9; margin: 0; position: sticky; top: max(16px, calc(50vh - 254px)); }
+        }
 
         header.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 52px; }
         .meta { font: 11.5px/1.6 var(--mono); color: var(--muted); }
-        .icons { display: flex; gap: 12px; }
+        .icons { display: flex; align-items: center; gap: 12px; }
         .icons a { color: var(--muted); display: grid; transition: color .2s, transform .2s; }
         .icons a:hover { color: var(--text); transform: translateY(-1px); }
         .icons svg { width: 14px; height: 14px; }
         #clock { font-variant-numeric: tabular-nums; }
 
-        h1 { font-size: 17px; font-weight: 600; color: var(--text); margin: 0 0 18px; letter-spacing: -0.01em; }
-        h2 { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 18px; letter-spacing: -0.005em; }
+        h1 { font: 400 32px/1 var(--pixel); color: var(--text); margin: 0 0 20px; }
+        h2 { font: 400 23px/1.1 var(--pixel); color: var(--text); margin: 0 0 18px; }
         p { margin: 0 0 18px; }
         section { padding: 40px 0 34px; }
         .intro { padding-bottom: 30px; }
@@ -144,23 +158,25 @@
         }
         a.u:hover { background-size: 100% 100%; text-decoration-color: transparent; }
 
-        /* Bullets: tiny ornaments, cycling red, gold and pine, each with a little cap. */
+        /* Bullets: tiny pixel ornaments, cycling red, gold and pine, each with a cap and a glint. */
         ul.orn { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-        ul.orn li { position: relative; padding-left: 24px; color: var(--soft); }
+        ul.orn li { position: relative; padding-left: 24px; color: var(--soft); --ball: var(--red); }
         ul.orn li::before {
-            content: ""; position: absolute; left: 3px; top: .72em; width: 8px; height: 8px; border-radius: 50%;
-            background: var(--red); box-shadow: inset -1.5px -1.5px 0 rgba(0, 0, 0, .18), inset 1.5px 1.5px 0 rgba(255, 255, 255, .35);
-            transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
+            content: ""; position: absolute; left: 2px; top: 7px; width: 10px; height: 12px;
+            background:
+                linear-gradient(#fff, #fff) 2px 4px / 2px 2px no-repeat,
+                linear-gradient(var(--muted), var(--muted)) 4px 0 / 2px 2px no-repeat,
+                linear-gradient(var(--ball), var(--ball)) 2px 2px / 6px 10px no-repeat,
+                linear-gradient(var(--ball), var(--ball)) 0 4px / 10px 6px no-repeat;
         }
-        ul.orn li::after { content: ""; position: absolute; left: 5.5px; top: calc(.72em - 3px); width: 3px; height: 3px; border-radius: 1px; background: var(--muted); }
-        ul.orn li:nth-child(3n+2)::before { background: var(--gold); }
-        ul.orn li:nth-child(3n)::before { background: var(--pine); }
-        ul.orn li:hover::before { transform: rotate(-14deg) translateY(-1px) scale(1.15); }
+        ul.orn li:nth-child(3n+2) { --ball: var(--gold); }
+        ul.orn li:nth-child(3n) { --ball: var(--pine); }
+        ul.orn li:hover::before { transform: translateY(-2px); }
 
         /* Work life: logo · role · company · year */
         .rows { display: grid; }
         .row {
-            display: grid; grid-template-columns: 22px 1.25fr 1fr 48px; gap: 14px; align-items: center;
+            display: grid; grid-template-columns: 22px 1.25fr 1fr 84px; gap: 14px; align-items: center;
             padding: 8px 0; font-size: 14px; color: var(--muted);
         }
         .row .logo { width: 20px; height: 20px; border-radius: 4px; object-fit: contain; background: #fff; box-shadow: 0 0 0 1px var(--line); }
@@ -186,7 +202,7 @@
         @media (prefers-reduced-motion: reduce) { .fade { animation: none; opacity: 1; transform: none; } }
 
         @media (max-width: 560px) {
-            .row { grid-template-columns: 22px 1fr 48px; }
+            .row { grid-template-columns: 22px 1fr 84px; }
             .row .role { display: none; }
             .row .co { color: var(--soft); }
             .projects .row { grid-template-columns: 1fr 48px; }
@@ -196,18 +212,6 @@
 </head>
 <body>
     <canvas id="snow" aria-hidden="true"></canvas>
-    <button type="button" class="tree" id="tree" aria-label="Turn the star on for light mode, off for dark mode">
-        <svg viewBox="0 0 40 50" aria-hidden="true">
-            <path class="t" d="M20 6 L33 22 H7 Z"/>
-            <path class="t" d="M20 14 L36 33 H4 Z"/>
-            <path class="t" d="M20 23 L39 45 H1 Z"/>
-            <circle class="bauble" cx="14" cy="28" r="1.8" fill="var(--red)"/>
-            <circle class="bauble" cx="26" cy="38" r="1.8" fill="var(--gold)" style="animation-delay:-1s"/>
-            <circle class="bauble" cx="22" cy="19" r="1.5" fill="#fff" style="animation-delay:-.5s"/>
-            <circle class="halo" cx="20" cy="6" r="9"/>
-            <polygon class="star" points="20,0 21.8,4.4 26.4,4.6 22.8,7.5 24,12 20,9.4 16,12 17.2,7.5 13.6,4.6 18.2,4.4"/>
-        </svg>
-    </button>
 
     <main id="top">
         <header class="top fade">
@@ -222,33 +226,49 @@
                     <a href="mailto:gioyvitale@gmail.com" aria-label="Email" title="Email">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
                     </a>
+                    <button type="button" class="tree" id="tree" aria-label="Turn the star on for light mode, off for dark mode">
+                        <svg viewBox="0 0 13 18" aria-hidden="true">
+                        <path fill="#23604a" d="M5 4h1v1h-1zM4 5h2v1h-2zM3 6h3v1h-3zM5 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM3 9h4v1h-4zM2 10h5v1h-5zM4 11h3v1h-3zM3 12h2v1h-2zM6 12h1v1h-1zM2 13h5v1h-5zM1 14h7v1h-7zM0 15h2v1h-2zM3 15h5v1h-5z"/>
+                        <path fill="#3f8f62" d="M6 3h1v1h-1zM6 4h2v1h-2zM6 5h3v1h-3zM6 6h2v1h-2zM9 6h1v1h-1zM6 7h2v1h-2zM7 8h3v1h-3zM7 9h4v1h-4zM7 10h5v1h-5zM7 11h3v1h-3zM7 12h2v1h-2zM10 12h1v1h-1zM7 13h5v1h-5zM8 14h5v1h-5zM8 15h2v1h-2zM11 15h2v1h-2z"/>
+                        <path fill="#6b4a3c" d="M6 16h1v1h-1zM6 17h1v1h-1z"/>
+                        <path fill="#ff5148" class="bauble" style="animation-delay:-0s" d="M8 6h1v1h-1zM5 12h1v1h-1zM10 15h1v1h-1z"/>
+                        <path fill="#ffcf4d" class="bauble" style="animation-delay:-0.8s" d="M5 8h1v1h-1zM9 12h1v1h-1z"/>
+                        <path fill="#fff3d0" class="bauble" style="animation-delay:-1.6s" d="M2 15h1v1h-1z"/>
+                        <path class="star" d="M6 0h1v1h-1zM5 1h3v1h-3zM6 2h1v1h-1z"/>
+                        </svg>
+                    </button>
             </div>
         </header>
 
         <div class="intro">
             <h1 class="fade" style="animation-delay:.05s">Giovanni Vitale</h1>
             <p class="fade" style="animation-delay:.12s">
-                Hi, I'm Gio. I'm an engineer who loves <a class="u" href="#projects">puzzles</a>, studying computer science
+                Hi, I'm Gio. I'm an engineer who loves <a class="u" href="#projects">puzzles</a>, and I study computer science
                 and math at <a class="u" href="https://www.stonybrook.edu" target="_blank" rel="noopener">Stony Brook</a>.
-                These days I'm building agent workflows at IBM, and this winter I'm joining Stripe.
+                <span id="stripe">I'll be joining Stripe on January 19.</span>
             </p>
-            <p class="fade" style="animation-delay:.19s">I'm into distributed systems, infrastructure, and anything with a hard problem in it. Happy holidays, and thanks for stopping by.</p>
+            <p class="fade" style="animation-delay:.19s">I'm into hard problems (just like puzzles!) and always in pursuit of learning something new.</p>
         </div>
 
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <figure class="city">
+            <canvas id="city" width="200" height="254" role="img" aria-label="Animated pixel art of a snowy New York block at Christmas: the Empire State Building, a corner deli, brownstones, a big lit tree, an ice rink, a yellow cab, and a subway train running under the street."></canvas>
+        </figure>
+
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
         <section class="fade" style="animation-delay:.26s">
             <h2>Work Life</h2>
             <div class="rows">
-                <div class="row"><img class="logo" src="assets/logos/stripe.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Stripe<span class="soon">soon</span></span><time>2027</time></div>
-                <div class="row"><img class="logo" src="assets/ibm-logo.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">IBM</span><time>Now</time></div>
-                <div class="row"><img class="logo" src="assets/logos/amazon.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Amazon</span><time>2026</time></div>
-                <div class="row"><img class="logo" src="assets/logos/acadia.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Acadia Analytics</span><time>2025</time></div>
-                <div class="row"><img class="logo" src="assets/logos/stonybrook.png" alt=""><span class="role">Teaching Assistant</span><span class="co">Stony Brook</span><time>2025</time></div>
+                <div class="row"><svg class="logo" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d9443d" d="M1 3h8v2H1zM2 5h6v4H2z"/><path fill="#b8322c" d="M2 5h6v1H2z"/><path fill="#ffc53d" d="M4 3h2v6H4zM2 1h2v1H2zM6 1h2v1H6zM3 2h4v1H3z"/></svg><span class="role">Still under wraps</span><span class="co">It's a secret</span><time>Summer 2027</time></div>
+                <div class="row"><img class="logo" src="assets/logos/stripe.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Stripe<span class="soon">soon</span></span><time>Spring 2027</time></div>
+                <div class="row"><img class="logo" src="assets/ibm-logo.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">IBM</span><time>Fall 2026</time></div>
+                <div class="row"><img class="logo" src="assets/logos/amazon.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Amazon</span><time>Summer 2026</time></div>
+                <div class="row"><img class="logo" src="assets/logos/acadia.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Acadia Analytics</span><time>Summer 2025</time></div>
+                <div class="row"><img class="logo" src="assets/logos/stonybrook.png" alt=""><span class="role">Teaching Assistant</span><span class="co">Stony Brook</span><time>Spring 2025</time></div>
             </div>
         </section>
 
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
         <section class="fade" style="animation-delay:.33s">
             <h2>Highlights</h2>
@@ -262,7 +282,7 @@
             </ul>
         </section>
 
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
         <section class="projects fade" id="projects" style="animation-delay:.4s">
             <h2>Projects</h2>
@@ -277,7 +297,7 @@
             </div>
         </section>
 
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
         <footer class="fade" style="animation-delay:.47s">
             <span>Wishing you a warm winter · say hi at <a href="mailto:gioyvitale@gmail.com">gioyvitale@gmail.com</a></span>
@@ -293,7 +313,19 @@
         function tick() { clock.textContent = fmt.format(new Date()); }
         tick(); setInterval(tick, 1000);
 
-        // Snow: a few hundred soft flakes at most, drifting on a slow sine wind.
+        // Days until the Stripe start date, counted on New York's calendar.
+        var stripe = document.getElementById('stripe');
+        var nyDate = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' });
+        function countdown() {
+            var d = nyDate.format(new Date()).split('/');
+            var days = Math.round((Date.UTC(2027, 0, 19) - Date.UTC(d[2], d[0] - 1, d[1])) / 864e5);
+            stripe.textContent = days > 1 ? "I'll be joining Stripe in " + days + ' days.'
+                : days === 1 ? "I'll be joining Stripe tomorrow."
+                : days === 0 ? "I'm joining Stripe today!" : 'I recently joined Stripe.';
+        }
+        countdown(); setInterval(countdown, 60000);
+
+        // Snow: a few hundred square flakes at most, drifting on a slow sine wind.
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         var cv = document.getElementById('snow'), ctx = cv.getContext('2d'), flakes = [], W, H, dpr;
         var snowing = !reduce;
@@ -308,7 +340,7 @@
         function flake(anywhere) {
             var z = Math.random();
             // z is depth: near flakes are bigger, faster and more opaque.
-            return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: 1 + z * z * 3, v: .35 + z * 1.1, a: Math.random() * 6.28, s: .004 + Math.random() * .012, o: .45 + z * .5 };
+            return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: z > .82 ? 4 : 2, v: .35 + z * 1.1, a: Math.random() * 6.28, s: .004 + Math.random() * .012, o: .45 + z * .5 };
         }
         var color = '';
         function frame() {
@@ -322,7 +354,7 @@
                 if (f.x > W + 6) f.x = -6;
                 if (f.y > H + 6) { flakes[i] = flake(false); continue; }
                 ctx.globalAlpha = f.o;
-                ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+                ctx.fillRect(Math.round(f.x / 2) * 2, Math.round(f.y / 2) * 2, f.r, f.r); // on the city's 2px grid
             }
             ctx.globalAlpha = 1;
             requestAnimationFrame(frame);
@@ -337,11 +369,12 @@
             var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
             document.documentElement.dataset.theme = next;
             localStorage.setItem('xmas-theme', next);
-            document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#0c1512' : '#f7f4ee';
+            document.querySelector('meta[name="theme-color"]').content = next === 'dark' ? '#0b1022' : '#f1f5fb';
             sync();
         });
         sync();
     })();
     </script>
+    <script src="assets/nyc-scene.js"></script>
 </body>
 </html>
