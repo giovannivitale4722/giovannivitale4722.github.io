@@ -186,6 +186,31 @@
         .row time { font: 12px var(--mono); text-align: right; }
         .row .soon { font: 500 10.5px var(--mono); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: 1px; }
 
+        /* "Why so many internships?": a quiet label beside the heading that opens a small note over the rows. */
+        .work { position: relative; z-index: 2; }
+        .work-head { position: relative; display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+        .work-head h2 { margin: 0; }
+        .why {
+            font: 400 17px/1.1 var(--pixel); color: var(--muted); margin: -14px -8px; padding: 14px 8px;
+            border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s;
+        }
+        .why span { text-decoration: underline dotted 2px var(--wire); text-underline-offset: 4px; }
+        .why:hover, .why[aria-expanded="true"] { color: var(--text); }
+        .why[aria-expanded="true"] span { text-decoration-color: var(--gold); }
+        .why:focus-visible { outline: 2px solid var(--gold); outline-offset: -6px; }
+        .why-note {
+            position: absolute; top: calc(100% + 14px); left: 2px; right: 2px; padding: 18px 18px 20px;
+            background: var(--bg); font-size: 14px; line-height: 1.65;
+            /* Four offset shadows leave the corners empty, which reads as a pixel-art border. */
+            box-shadow: 0 -2px var(--wire), 0 2px var(--wire), -2px 0 var(--wire), 2px 0 var(--wire), 0 18px 40px rgba(11, 16, 34, .22);
+            animation: note .18s ease-out;
+        }
+        .why-note[hidden] { display: none; }
+        .why-note ul.orn { gap: 12px; }
+        .why-note p { margin: 0 0 12px; color: var(--text); }
+        @keyframes note { from { opacity: 0; transform: translateY(-4px); } }
+        @media (prefers-reduced-motion: reduce) { .why-note { animation: none; } }
+
         .projects .row { grid-template-columns: 1.25fr 1.6fr 48px; }
         .projects .row a { color: var(--soft); text-decoration: none; }
         .projects .row a:hover { color: var(--text); }
@@ -256,8 +281,19 @@
 
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-        <section class="fade" style="animation-delay:.26s">
-            <h2>Work Life</h2>
+        <section class="work fade" style="animation-delay:.26s">
+            <div class="work-head" id="work-head">
+                <h2>Work Life</h2>
+                <button type="button" class="why" id="why" aria-expanded="false" aria-controls="why-note"><span>why so many internships?</span></button>
+                <div class="why-note" id="why-note" hidden>
+                    <p>There are a couple reasons.</p>
+                    <ul class="orn">
+                        <li>For one, experience is invaluable. The landscape within SWE is changing so much, so having active experience in such a volatile environment is one of the most important things to me. It's different from building your own projects, because you can't replicate the environment of a fast-moving startup or big tech.</li>
+                        <li>Also, I'm fortunate enough to have the ability to intern without pushing my grad date back, so it doesn't do harm.</li>
+                        <li>Last, I've worked with so many strong engineers through these last couple years, and it's so humbling being able to learn from them.</li>
+                    </ul>
+                </div>
+            </div>
             <div class="rows">
                 <div class="row"><svg class="logo" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#d9443d" d="M1 3h8v2H1zM2 5h6v4H2z"/><path fill="#b8322c" d="M2 5h6v1H2z"/><path fill="#ffc53d" d="M4 3h2v6H4zM2 1h2v1H2zM6 1h2v1H6zM3 2h4v1H3z"/></svg><span class="role">Still under wraps</span><span class="co">It's a secret</span><time>Summer 2027</time></div>
                 <div class="row"><img class="logo" src="assets/logos/stripe.png" alt=""><span class="role">Software Engineer Intern</span><span class="co">Stripe<span class="soon">soon</span></span><time>Spring 2027</time></div>
@@ -324,6 +360,28 @@
                 : days === 0 ? "I'm joining Stripe today!" : 'I recently joined Stripe.';
         }
         countdown(); setInterval(countdown, 60000);
+
+        // The internships note opens on hover with a mouse; a click, tap or Enter keeps it open.
+        var why = document.getElementById('why'), note = document.getElementById('why-note'), head = document.getElementById('work-head');
+        var pinned = false, closing;
+        function showNote(open, pin) {
+            clearTimeout(closing);
+            pinned = open && !!pin;
+            note.hidden = !open;
+            why.setAttribute('aria-expanded', open);
+        }
+        why.addEventListener('click', function () { showNote(!pinned, true); });
+        why.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && note.hidden) showNote(true); });
+        [why, note].forEach(function (el) {
+            el.addEventListener('pointerenter', function () { clearTimeout(closing); });
+            // The short delay lets the mouse cross the gap between the label and the note.
+            el.addEventListener('pointerleave', function (e) {
+                if (e.pointerType === 'mouse' && !pinned) closing = setTimeout(showNote, 200, false);
+            });
+        });
+        document.addEventListener('click', function (e) { if (!why.contains(e.target) && !note.contains(e.target)) showNote(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') showNote(false); });
+        head.addEventListener('focusout', function (e) { if (e.relatedTarget && !head.contains(e.relatedTarget)) showNote(false); });
 
         // Snow: a few hundred square flakes at most, drifting on a slow sine wind.
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
